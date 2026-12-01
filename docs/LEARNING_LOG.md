@@ -1,5 +1,16 @@
 # Learning log
 
+## 2026-12-01 — Inventory totals need access and consistency contracts
+
+- **[suggested]** Enforce exclusions before traversal; filtering the final report
+  cannot undo unauthorized reads. Narrow roots or report blocked coverage when
+  the helper cannot enforce the required boundary.
+- Separate coverage gaps from temporal consistency. A partial live-tree size sum
+  is an observation, not automatically a lower bound on current storage.
+- See [inventory evidence boundaries](PATTERN_INDEX.md#inventory-scope-and-observation-time-are-evidence-boundaries).
+  Synthetic review cases remain proposed, not executed lab evidence.
+
+
 ## 2026-11-23 — Development history is not a registry release
 
 - **[suggested] Learning note, 2026-11-23:** keep

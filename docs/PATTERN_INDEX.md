@@ -908,3 +908,30 @@ These checks are review criteria, not executed runtime evidence in this reposito
 
 **Review question:** does this test prove that the deployed caller may invoke the
 operation, or only that its code behaves correctly after permission is assumed?
+
+## Inventory scope and observation time are evidence boundaries
+
+A read-only inventory still exercises access authority. A reporting filter applied
+only after traversal does not enforce a no-access exclusion. Before scanning a
+root, check whether the helper can prune every unauthorized subtree before entering
+it. If it cannot, use separately authorized narrower roots or report blocked
+coverage; do not scan the containing root and merely hide excluded results.
+
+Keep access scope, coverage and numeric meaning separate. Entry/depth ceilings,
+unreadable directories, unsupported file types and changing file identities must
+produce explicit gaps, not an apparently complete total. Even a gap-free traversal
+of a live tree is not an atomic snapshot. A partial sum of observed sizes is not
+necessarily a lower bound on the tree's size now: files already counted can shrink
+or disappear, and links can make naive sums count the same storage more than once.
+State the observation interval, counting semantics and gaps. Claim a current bound
+only when the snapshot or consistency model actually justifies it.
+
+Use synthetic fixtures to check an excluded subtree is never entered, a ceiling
+reports incomplete coverage and a counted file can disappear before traversal ends.
+Check gap records and totals independently; schema validity alone does not prove
+cross-record consistency. These are proposed checks, not an executed inventory lab
+in this hub. Project-specific implementations and receipts stay in their owning
+repositories.
+
+**Review question:** Does the helper enforce the permitted read boundary before
+traversal, and what consistency model supports the claimed meaning of its total?
