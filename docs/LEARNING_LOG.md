@@ -1,5 +1,17 @@
 # Learning log
 
+## 2026-12-05 — Replication acceptance needs directional receipts
+
+- Separate diagnostic flags, peer journal agreement, destination application and
+  origin-side acknowledgement; a counter for the reverse stream is not the receipt
+  for the operation under test.
+- Verify operation identity and undo targets without replacing existing history.
+  A successful round trip resolves only its tested acceptance boundary, not restart
+  persistence, disconnect recovery or every product workflow.
+- See [directional replication receipts](PATTERN_INDEX.md#replication-receipts-need-direction-and-operation-scope).
+  Synthetic review cases remain proposed; project evidence stays with its owner.
+
+
 ## 2026-12-01 — Inventory totals need access and consistency contracts
 
 - **[suggested]** Enforce exclusions before traversal; filtering the final report

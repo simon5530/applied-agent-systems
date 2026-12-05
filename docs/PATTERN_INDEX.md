@@ -322,6 +322,37 @@ admit unintended solutions. The accompanying
 [benchmark repository](https://github.com/Beneficial-AI-Foundation/vericoding-benchmark)
 provides the executable artifact.
 
+## Replication receipts need direction and operation scope
+
+A generic connectivity flag is not an application-level delivery receipt. Define
+which peer originated an operation, which journal or stream owns its revision,
+which peer applied it, and which acknowledgement returned to the origin. An
+acknowledgement counter for the reverse stream cannot establish or disprove
+delivery of the forward stream; sentinel values need their documented semantics.
+
+For a bounded round-trip check, preserve existing histories and use normal product
+actions. Compare the relevant peer journals by unique operation identity, ordering
+and payload; for an undo, verify that it targets the intended original operation.
+Then check that the destination applied the operation and that the origin received
+an acknowledgement covering its revision. Equal snapshots alone cannot prove a
+new action travelled, and a transport send alone cannot prove application. Keep
+correlation records and raw device evidence in the owning project, not this hub.
+
+A contradictory installation or connectivity diagnostic remains a separate
+investigation when direct application receipts establish the tested path. Do not
+reset, reinstall or change security settings just to make that flag agree. Equally,
+one successful round trip does not establish finish/save, restart persistence,
+disconnect recovery or export. Supersede only the blocker that the new evidence
+actually resolves; keep the other acceptance gaps explicit.
+
+**[suggested]** Review with synthetic cases: matching old snapshots without a new
+operation; destination application without a returned acknowledgement; a stale
+reverse-stream counter beside a valid forward receipt; and an undo targeting the
+wrong operation. These are proposed checks, not an executed lab in this hub.
+
+Review question: which operation, stream direction and workflow does this receipt
+prove, and which remaining claims would require a different observation?
+
 ## Typed boundary oracles for generated artifacts
 
 A generated spreadsheet can look correct while its calculation engine treats numeric
