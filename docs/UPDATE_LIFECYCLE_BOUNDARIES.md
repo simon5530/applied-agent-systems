@@ -84,6 +84,31 @@ Use a phased completion contract:
 These are recovery and acceptance criteria, not a claim that every runtime or
 permission transition has been tested by this documentation repository.
 
+## Installation identity: ancestry is not ownership
+
+A successful Git discovery can describe an ancestor repository rather than the
+package being updated. Do not classify a package-managed installation as a source
+checkout merely because Git commands succeed from inside its directory. Resolve
+the installation root, repository root and worktree relationship, then verify the
+repository identity against the supported installation contract. A genuine linked
+worktree needs explicit handling; requiring a local .git directory is not enough.
+
+When status reporting and update preparation disagree, invoke both installed
+read-only classifiers on the same resolved root. That isolates a decision-path
+mismatch without attempting a destructive update. Preserve ancestor metadata;
+hiding it or hot-patching distributed code would mask the defect rather than prove
+a supported repair. Document relocation is not a substitute for fixing ownership
+classification.
+
+Candidate acceptance should cover a package installation with no Git ancestor,
+a package nested inside an unrelated repository, a genuine source checkout and a
+linked worktree. Test the installed decision paths as well as isolated helpers.
+Keep classifier regression, completed update and live-service acceptance separate;
+passing one fixture does not certify the entire lifecycle matrix.
+
+These are reusable diagnostic and proposed regression criteria, not executed lab
+results in this repository. Installation-specific receipts remain with the owner.
+
 ## Review questions
 
 - What needs to survive package replacement: immutable code or mutable state?

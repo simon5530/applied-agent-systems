@@ -1,5 +1,16 @@
 # Learning log
 
+## 2026-12-08 — Installation classifiers must prove repository ownership
+
+- Git discovery can succeed through an unrelated ancestor; ancestry is not proof
+  that a package-managed installation is a source checkout.
+- Compare installed read-only decision paths on the same resolved root before
+  retrying an update. Preserve metadata and supported safety boundaries.
+- See [installation identity](UPDATE_LIFECYCLE_BOUNDARIES.md#installation-identity-ancestry-is-not-ownership).
+  The regression matrix is proposed here, not executed runtime evidence; project
+  implementation and acceptance receipts stay in their owning repository.
+
+
 ## 2026-12-05 — Replication acceptance needs directional receipts
 
 - Separate diagnostic flags, peer journal agreement, destination application and
