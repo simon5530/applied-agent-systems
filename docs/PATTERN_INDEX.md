@@ -744,6 +744,43 @@ release passed those checks.
 Review question: could a reader following the main command or downloaded guide
 still reproduce the previous example after the landing page has been updated?
 
+## Asset identity is not semantic change coverage
+
+A complete filename, ordering and digest readback proves which assets were saved,
+not whether their visible content matches a feature change. A screenshot of an
+unexpected screen can still expose a removed entry point. Reusing an unchanged
+asset is a semantic decision, not a free pass from content review.
+
+Before changing assets, build a small impact matrix: changed capability or claim,
+affected screen or text surface, locale, publication destination, current asset
+identity, semantic review result, and authority for the next effect. Search source
+references and inspect candidate images; textual search cannot establish the
+absence of a visual control. Do not assume the first obvious screen exhausts the
+impact set. Record why each retained asset is unaffected, and label unreviewed
+content as unknown rather than treating manifest completeness as coverage.
+
+Keep four receipts distinct: source-content review, saved asset identity and order,
+published destination identity, and rendered acceptance. Check the actual viewport
+and image loading before claiming responsive visual acceptance; a resize request
+or equal source dimensions alone proves neither layout nor loaded imagery. Bind
+each receipt to its revision so later changes do not inherit stale verification.
+
+A discovered mismatch does not authorize every repair. A public page, an editable
+draft and an already submitted release may require different effects and approval.
+Continue authorized independent corrections, preserve accepted artifacts, and report
+the exact remaining decision rather than silently withdrawing or resubmitting a
+release to make the matrix green. Keep concrete matrices and receipts in the owning
+project repository, not in this learning hub.
+
+**[suggested]** Use a synthetic gallery where filenames and order all pass, but a
+secondary settings image retains a removed control. The semantic check should fail
+that cell while leaving verified identity checks intact. Add a second destination
+that cannot be changed under current authority: detecting its mismatch must not
+trigger a submission transition. These are proposed checks, not an executed lab.
+
+Review question: could every asset identity check pass while a different screen,
+locale or publication destination still contradicts the intended change?
+
 ## Task boundaries before routing economics
 
 Session usage is not task cost: one session can contain several deliverables,

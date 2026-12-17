@@ -1,5 +1,15 @@
 # Learning log
 
+## 2026-12-17 — Asset manifests do not prove semantic completeness
+
+- Separate saved filenames, order and digests from visual content review; an
+  unchanged secondary screen can still contradict a feature removal.
+- Map changed claims across screens, locales and publication destinations, with
+  explicit unknown cells and effect-specific authority for each correction.
+- See [semantic asset coverage](PATTERN_INDEX.md#asset-identity-is-not-semantic-change-coverage).
+  Synthetic cases remain proposed; project evidence stays in its owning repository.
+
+
 ## 2026-12-08 — Installation classifiers must prove repository ownership
 
 - Git discovery can succeed through an unrelated ancestor; ancestry is not proof
