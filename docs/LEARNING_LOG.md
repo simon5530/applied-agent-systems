@@ -1,5 +1,15 @@
 # Learning log
 
+## 2026-12-18 — Separate mutation baselines from progress
+
+- Keep immutable inventories and identity ledgers separate from compact progress
+  transitions; receipt-writing cost can itself widen interruption risk.
+- Reconcile the in-flight item before resuming only the unchanged authorized pending
+  subset. A new inventory must not silently replace the original guard.
+- See [baseline and journal contract](PATTERN_INDEX.md#immutable-baselines-and-compact-mutation-journals).
+  Synthetic checks remain proposed; implementation and private receipts stay with
+  the owning project.
+
 ## 2026-12-17 — Asset manifests do not prove semantic completeness
 
 - Separate saved filenames, order and digests from visual content review; an

@@ -122,6 +122,38 @@ a recoverable holding area does not prove that storage was freed.
 Review question: can the restore contract distinguish a legitimate identity change
 from substituted content without weakening the pre-move source guard?
 
+## Immutable baselines and compact mutation journals
+
+Keep the pre-mutation inventory and identity ledger immutable. Store progress as
+small per-item transitions referencing that baseline, rather than rewriting the
+entire inventory after every effect. Repeatedly embedding a large ledger can make
+receipt persistence dominate the operation and widen the unrecorded-effect window.
+A compact journal is not permission to discard the original evidence.
+
+After interruption, reconcile the journal with authoritative source and destination
+state, including the last in-flight item. A missing completion record does not prove
+that the effect did not happen. Record reconciled outcomes separately; never replace
+the original baseline with a fresh inventory that silently accepts substitutions.
+Resume only the unchanged, still-pending subset of the exact authorized scope.
+Changed identities or ambiguous state must be held for review, not reauthorized by
+being included in a new scan.
+
+Recoverable relocation and permanent retirement are separate authority and recovery
+states. Consent for one does not imply the other. Once an explicitly approved
+retirement is verified, label its old restore manifests historical rather than
+continuing to promise rollback. A completion receipt should account for every
+approved item and retained dependencies; measured free-space change is a separate
+observation, not exact attribution to those removals.
+
+**Proposed synthetic checks:** interruption after an effect but before its journal
+write; destination identity substitution; a completed prefix with a pending suffix;
+and growth of receipt-writing work as item count increases. Assert unchanged
+baseline bytes, no duplicate effects, held ambiguous items, and scope-preserving
+resume. These are review criteria, not an executed cleanup implementation here.
+
+Review question: can the next executor determine what already happened without
+rewriting the evidence that originally bounded its authority?
+
 ## Lease-aware maintenance handoff
 
 A replacement can time out while its requesting agent turn still retains the very
