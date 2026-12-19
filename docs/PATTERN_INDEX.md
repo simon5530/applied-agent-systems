@@ -1035,3 +1035,39 @@ repositories.
 
 **Review question:** Does the helper enforce the permitted read boundary before
 traversal, and what consistency model supports the claimed meaning of its total?
+
+## Verification traffic is a production side effect
+
+A browser visit that is read-only for the tester can still trigger analytics,
+quotas, notifications or audit events in the application. Managed, automated and
+headless are workflow labels, not proof that the actual browser exposes an
+automation flag or that a tracking exclusion will apply. A privacy signal also
+must not be assumed present merely because the environment is controlled.
+
+Before a live acceptance visit, inspect the actual relevant browser signals and
+the application's exclusion contract without loading the effectful page when
+possible. Prefer an inert network mock for counting logic and an authorized
+isolated fixture for integration. Keep three claims separate: mock correctness,
+native rendering and production effect. Passing one does not establish the others.
+Do not spoof signals to manufacture a passing exclusion check or change provider
+settings just to keep a test invisible. If a production visit is necessary, bound
+its scope and acknowledge its possible measurement effect before interpreting the
+result as natural user activity.
+
+An HTTP success proves a request received a successful response, not that a counter
+incremented exactly once. Deduplication, filtering and cached public totals can
+separate requests from reported increments. Preserve bounded request evidence and
+label test-origin traffic; do not infer an exact delta from response status or a
+cached display. If contamination is discovered later, correct the claim and
+report uncertainty. Resetting or subtracting production totals is a separate
+mutation requiring authority and a justified attribution model.
+
+**Proposed synthetic checks:** use an inert request spy with automation and privacy
+signals both present and absent. Assert zero tracking requests for every documented
+exclusion and the intended request behavior otherwise; separately test retry and
+cached-display behavior. Verify the real browser's signals before any authorized
+live check. These are review criteria, not executed browser or provider tests in
+this documentation repository.
+
+**Review question:** which effects can the verification itself produce, and what
+observed evidence distinguishes a test request from a counted natural visit?

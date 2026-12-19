@@ -1,5 +1,15 @@
 # Learning log
 
+## 2026-12-19 — Verification can contaminate the measured system
+
+- A controlled browser is not evidence that automation or privacy exclusions apply;
+  inspect the actual signals and the application's guard contract.
+- Use inert mocks for tracking logic and keep native rendering evidence separate
+  from production-effect evidence. Live acceptance visits may affect measurements.
+- Successful tracking responses and cached totals do not establish exact increments.
+  Disclose test-origin traffic and uncertainty rather than silently adjusting totals.
+- See [verification side effects](PATTERN_INDEX.md#verification-traffic-is-a-production-side-effect).
+
 ## 2026-12-18 — Separate mutation baselines from progress
 
 - Keep immutable inventories and identity ledgers separate from compact progress
