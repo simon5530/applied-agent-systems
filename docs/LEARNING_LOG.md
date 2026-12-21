@@ -1,5 +1,16 @@
 # Learning log
 
+## 2026-12-21 — Unattended access needs lifecycle evidence
+
+- Distinguish remote consent, local secret-store policy, process identity and
+  resource access; recurring prompts do not automatically imply expired OAuth.
+- Existing aliases and future replacement records can need separate policy checks.
+  Repair only the authorized scope and reobserve unknown mutation outcomes.
+- Fresh-process reads, later scheduled execution and natural renewal support
+  different claims. UI snapshots and metadata changes have explicit evidence limits.
+- See [unattended acceptance](PATTERN_INDEX.md#unattended-access-is-a-lifecycle-acceptance-contract).
+  Synthetic checks remain proposed; no account-specific repair evidence is published.
+
 ## 2026-12-19 — Verification can contaminate the measured system
 
 - A controlled browser is not evidence that automation or privacy exclusions apply;
@@ -29,7 +40,6 @@
 - See [semantic asset coverage](PATTERN_INDEX.md#asset-identity-is-not-semantic-change-coverage).
   Synthetic cases remain proposed; project evidence stays in its owning repository.
 
-
 ## 2026-12-08 — Installation classifiers must prove repository ownership
 
 - Git discovery can succeed through an unrelated ancestor; ancestry is not proof
@@ -39,7 +49,6 @@
 - See [installation identity](UPDATE_LIFECYCLE_BOUNDARIES.md#installation-identity-ancestry-is-not-ownership).
   The regression matrix is proposed here, not executed runtime evidence; project
   implementation and acceptance receipts stay in their owning repository.
-
 
 ## 2026-12-05 — Replication acceptance needs directional receipts
 
@@ -52,7 +61,6 @@
 - See [directional replication receipts](PATTERN_INDEX.md#replication-receipts-need-direction-and-operation-scope).
   Synthetic review cases remain proposed; project evidence stays with its owner.
 
-
 ## 2026-12-01 — Inventory totals need access and consistency contracts
 
 - **[suggested]** Enforce exclusions before traversal; filtering the final report
@@ -62,7 +70,6 @@
   is an observation, not automatically a lower bound on current storage.
 - See [inventory evidence boundaries](PATTERN_INDEX.md#inventory-scope-and-observation-time-are-evidence-boundaries).
   Synthetic review cases remain proposed, not executed lab evidence.
-
 
 ## 2026-11-23 — Development history is not a registry release
 
@@ -83,7 +90,6 @@
 - Keep interaction notice, visible disclosure, machine-readable provenance and consequential-decision explanations distinct.
 - Compare binding law with proposals/guidance, and preserve uncertainty instead of exporting one jurisdiction's personal-use exception to another.
 - See [AI transparency and open source](AI_TRANSPARENCY_OPEN_SOURCE.md).
-
 
 ## 2026-11-20 — Source retries need a shared deadline and coverage state
 

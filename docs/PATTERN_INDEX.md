@@ -1071,3 +1071,54 @@ this documentation repository.
 
 **Review question:** which effects can the verification itself produce, and what
 observed evidence distinguishes a test request from a counted natural visit?
+
+## Unattended access is a lifecycle acceptance contract
+
+A protected API read after a human consent action proves access at that moment,
+not unattended operation. Separate remote authorization, local secret-store access,
+process identity and resource permissions. A timeout identifies an unfinished
+operation; it does not by itself prove an expired grant or a visible consent dialog.
+Success through one client or resource does not certify another consumer of the
+same credential store.
+
+Before repairing recurring consent, inspect only the relevant non-secret metadata:
+the effective executable identity, the intended credential records and their access
+policy. Different aliases for one account can have different policies. Distinguish
+existing-record access from the policy used when a client creates or replaces a
+record; repairing one does not establish the other. An unchanged executable or a
+user's repeated approval report narrows hypotheses but does not establish why a
+previous grant failed to persist. Do not export secrets or dump unrelated records
+merely to diagnose metadata.
+
+Any repair must have exact authority, preserve unrelated permissions and retain
+rollback evidence. Prefer a supported, narrowly scoped application trust mechanism
+over broad trust or disabling protection. A store/backend migration or executable
+replacement is a separate security decision, not a neutral diagnostic shortcut.
+If a mutation times out, reobserve both the target records and the store's lock
+state before retrying; a ready-to-verify handoff is not evidence of a completed
+unlock or a successful write. A locked store remains a security boundary.
+
+Define acceptance as a bounded matrix, not a single success flag:
+
+- Separate fresh processes perform minimal authorized resource reads, without
+  depending on a just-completed manual grant.
+- The actual scheduled execution path is checked later, with terminal results and
+  intended-resource receipts collected separately from tool availability.
+- Persistence and renewal are distinct claims. Changed record metadata is consistent
+  with a write, not direct proof of a token refresh; use safe owning-tool evidence
+  for a naturally occurring renewal rather than forcing reauthorization to test it.
+- Before/after UI observations establish only those instants, not continuous absence
+  of prompts. Name that limit instead of claiming no dialog ever appeared.
+- Lock/unlock, restart, pre-login and executable-upgrade states remain untested until
+  separately authorized checks establish their behavior. Do not promise access in
+  every operating-system state.
+
+**Proposed synthetic checks:** model separate primary and alias policies, authorized
+and denied process identities, locked storage, and replacement-record creation.
+Assert that denial leaves secrets undisclosed and unrelated policies unchanged;
+check future record policy independently from existing-record repair. These are
+review criteria, not executed credential-store tests in this documentation hub.
+Project implementations and private receipts stay in their owning repositories.
+
+**Review question:** which lifecycle states and execution paths does the evidence
+actually cover, and which successes still depend on a human being present?
