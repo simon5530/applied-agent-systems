@@ -19,6 +19,7 @@ Project implementation and acceptance evidence belong in their owning repositori
 | If you want to… | Start here | Then explore |
 |---|---|---|
 | Understand agent/session/workspace/tool boundaries | [Mental model](docs/MENTAL_MODEL.md) | [Protocols](docs/PROTOCOL_INDEX.md) · [Deployment topologies](docs/DEPLOYMENT_TOPOLOGIES.md) |
+| Set up a quiet, read-only inbox/calendar review | [Usage guide](docs/INBOX_CALENDAR_REVIEW.md) | [Private setup template](templates/INBOX_CALENDAR_REVIEW_SETUP.md); documentation, not an installable skill |
 | Recover a failed workflow without weakening its guards | [Bounded task recovery](docs/BOUNDED_TASK_RECOVERY.md) | [Update lifecycle boundaries](docs/UPDATE_LIFECYCLE_BOUNDARIES.md) · [Engineering patterns](docs/PATTERN_INDEX.md) |
 | Decide whether an effect needs authority or approval | [Tools and authority](docs/MENTAL_MODEL.md#tools-and-authority) | [Human approval gate](docs/PATTERN_INDEX.md#human-approval-gate) · [Send-only coordination](docs/PATTERN_INDEX.md#send-only-coordination-is-not-delegated-authority) |
 | Review or publish an agent skill | [Skill design and adoption](docs/AGENT_SKILLS.md) | [Development vs. registry releases](docs/SOURCE_OF_TRUTH_AND_RELEASES.md) · [Publication gate](docs/PUBLICATION_SECURITY_GATE.md) |
